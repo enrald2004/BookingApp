@@ -1,65 +1,65 @@
-﻿using ServiceHub.Api.Data; // ku ke AppDbContext
+﻿using AutoMapper;
+using AutoMapper.QueryableExtensions;
+using BookingApp.DBContext;
+using BookingApp.DTOs.ProductDto;
+using BookingApp.Models;
+using Microsoft.EntityFrameworkCore;
 
-namespace ProductApp.Services.ProductService
+namespace BookingApp.Services.ProductService
 {
     public class ProductService : IProductService
     {
         private readonly AppDbContext _db;
-        public ProductService(AppDbContext db) 
+        private readonly IMapper _mapper;
+
+        public ProductService(AppDbContext db, IMapper mapper)
         {
             _db = db;
+            _mapper = mapper;
         }
-        // Implement the methods defined in IProductService interface
-        public async Task<IEnumerable<Product>> GetAllProductsAsync()
+
+        public async Task<IEnumerable<ProductDto>> GetAllProductsAsync()
         {
-            return await _db.Products.ToListAsync();
+            return await _db.Products
+                            .ProjectTo<ProductDto>(_mapper.ConfigurationProvider)
+                            .ToListAsync();
         }
-        public async Task<Product> GetProductByIdAsync(int id)
-        {
-            return await _db.Products.FindAsync(id);
-        }
-        public async Task<Product> CreateProductAsync(ProductDto productDto)
-        {
-            var product = new Product
-            {
-                Name = productDto.Name,
-                Price = productDto.Price,
-                Description = productDto.Description,
-                Stock = productDto.Stock,
-                Category = productDto.Category,
-                ImageUrl = productDto.ImageUrl,
-                CreatedAt = DateTime.UtcNow,
-                UpdatedAt = DateTime.UtcNow
-            };
-            _db.Products.Add(product);
-            await _db.SaveChangesAsync();
-            return product;
-        }
-        public async Task<Product> UpdateProductAsync(int id, ProductDto productDto)
+
+        public async Task<ProductDto?> GetProductByIdAsync(int id)
         {
             var product = await _db.Products.FindAsync(id);
-            if (product == null)
-            {
-                return null;
-            }
-            product.Name = productDto.Name;
-            product.Price = productDto.Price;
-            product.Description = productDto.Description;
-            product.Stock = productDto.Stock;
-            product.Category = productDto.Category;
-            product.ImageUrl = productDto.ImageUrl;
-            product.UpdatedAt = DateTime.UtcNow;
-            _db.Products.Update(product);
-            await _db.SaveChangesAsync();
-            return product;
+            return _mapper.Map<ProductDto>(product);
         }
+
+        public async Task<ProductDto> CreateProductAsync(ProductDto productDto)
+        {
+            var product = _mapper.Map<Product>(productDto);
+            product.CreatedAt = DateTime.UtcNow;
+            product.UpdatedAt = DateTime.UtcNow;
+
+            _db.Products.Add(product);
+            await _db.SaveChangesAsync();
+
+            return _mapper.Map<ProductDto>(product);
+        }
+
+        public async Task<ProductDto?> UpdateProductAsync(int id, ProductDto productDto)
+        {
+            var product = await _db.Products.FindAsync(id);
+            if (product == null) return null;
+
+            _mapper.Map(productDto, product);
+            product.UpdatedAt = DateTime.UtcNow;
+
+            await _db.SaveChangesAsync();
+            return _mapper.Map<ProductDto>(product);
+        }
+
         public async Task<bool> DeleteProductAsync(int id)
         {
             var product = await _db.Products.FindAsync(id);
-            if (product == null)
-            {
-                return false;
-            }
+            if (product == null) return false;
+
             _db.Products.Remove(product);
             await _db.SaveChangesAsync();
             return true;

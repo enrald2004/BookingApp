@@ -1,8 +1,0 @@
-C:\Users\VZANISHPK-PC4\Desktop\BookingApp\BookingApp\obj\Debug\net8.0\BookingApp.csproj.AssemblyReference.cache
-C:\Users\VZANISHPK-PC4\Desktop\BookingApp\BookingApp\obj\Debug\net8.0\rpswa.dswa.cache.json
-C:\Users\VZANISHPK-PC4\Desktop\BookingApp\BookingApp\obj\Debug\net8.0\BookingApp.GeneratedMSBuildEditorConfig.editorconfig
-C:\Users\VZANISHPK-PC4\Desktop\BookingApp\BookingApp\obj\Debug\net8.0\BookingApp.AssemblyInfoInputs.cache
-C:\Users\VZANISHPK-PC4\Desktop\BookingApp\BookingApp\obj\Debug\net8.0\BookingApp.AssemblyInfo.cs
-C:\Users\VZANISHPK-PC4\Desktop\BookingApp\BookingApp\obj\Debug\net8.0\BookingApp.csproj.CoreCompileInputs.cache
-C:\Users\VZANISHPK-PC4\Desktop\BookingApp\BookingApp\obj\Debug\net8.0\BookingApp.MvcApplicationPartsAssemblyInfo.cs
-C:\Users\VZANISHPK-PC4\Desktop\BookingApp\BookingApp\obj\Debug\net8.0\BookingApp.MvcApplicationPartsAssemblyInfo.cache
