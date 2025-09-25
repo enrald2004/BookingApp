@@ -1,0 +1,9 @@
+# Visual Studio
+.vs/
+*.vsidx
+*.user
+*.suo
+
+# Build results
+bin/
+obj/
